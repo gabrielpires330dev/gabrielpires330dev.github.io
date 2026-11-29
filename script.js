@@ -11,7 +11,7 @@
      cores: ["#7c5cff", "#22d3ee"],  // gradiente do placeholder (usado quando não há imagem)
      tags: ["HTML", "CSS", "JS"],    // tecnologias — edite livremente
      repositorio: "https://github.com/gabrielpires330dev/...",
-     demo: "https://..."             // deixe "" para esconder o botão "Ver demo"
+     demo: "https://..."             // "" esconde o botão; "#" mostra o botão desativado
    },
 
    Os cartões são gerados automaticamente — não precisa mexer no HTML.
@@ -50,9 +50,11 @@ function criarCartao(p) {
     ? `<img src="${p.imagem}" alt="Print do projeto ${p.nome}" loading="lazy" />`
     : `<div class="placeholder" style="--c1:${p.cores?.[0] || "#7c5cff"};--c2:${p.cores?.[1] || "#22d3ee"}">${iniciais(p.nome)}</div>`;
 
-  const demoBtn = p.demo
-    ? `<a class="btn btn--primary btn--sm" href="${p.demo}" target="_blank" rel="noopener">Ver demo</a>`
-    : "";
+  // Links ainda não preenchidos ("#" ou "") viram um botão desativado em vez de voltar ao topo
+  const botao = (url, texto, estilo) =>
+    url && url !== "#"
+      ? `<a class="btn ${estilo} btn--sm" href="${url}" target="_blank" rel="noopener">${texto}</a>`
+      : `<span class="btn ${estilo} btn--sm btn--disabled" title="Em breve" aria-disabled="true">${texto}</span>`;
 
   card.innerHTML = `
     <div class="card__media">${media}</div>
@@ -61,8 +63,8 @@ function criarCartao(p) {
       <p class="card__desc">${p.descricao}</p>
       <ul class="tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
       <div class="card__actions">
-        <a class="btn btn--ghost btn--sm" href="${p.repositorio}" target="_blank" rel="noopener">Repositório</a>
-        ${demoBtn}
+        ${botao(p.repositorio, "Repositório", "btn--ghost")}
+        ${p.demo === "" ? "" : botao(p.demo, "Ver demo", "btn--primary")}
       </div>
     </div>`;
   return card;

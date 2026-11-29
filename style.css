@@ -77,6 +77,8 @@ img { max-width: 100%; display: block; }
 .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn--primary:hover { box-shadow: 0 8px 24px rgba(124,92,255,.4); }
 .btn--ghost:hover { border-color: var(--accent); }
+.btn--disabled { opacity: .45; cursor: not-allowed; }
+.btn--disabled:hover { transform: none; box-shadow: none; }
 .btn--sm { padding: .5rem 1rem; font-size: .85rem; }
 
 /* ===== Seções ===== */
