@@ -23,7 +23,7 @@ const projetos = [
     imagem: "",
     cores: ["#7c5cff", "#22d3ee"],
     tags: ["HTML", "CSS", "JavaScript"], // TODO: ajuste as tecnologias
-    repositorio: "#", // TODO: link do repositório
+    repositorio: "https://github.com/gabrielpires330dev/meu-hub", // privado por enquanto
     demo: "#",        // TODO: link da demo
   },
   {
@@ -32,7 +32,7 @@ const projetos = [
     imagem: "",
     cores: ["#f43f5e", "#f59e0b"],
     tags: ["Python", "FFmpeg", "Riot API"], // TODO: ajuste as tecnologias
-    repositorio: "#", // TODO: link do repositório
+    repositorio: "https://github.com/gabrielpires330dev/PentaCapture", // privado por enquanto
     demo: "#",        // TODO: link da demo
   },
 ];
