@@ -1,0 +1,99 @@
+/* =====================================================================
+   PROJETOS
+   ---------------------------------------------------------------------
+   Para adicionar um novo projeto, copie um dos objetos abaixo, cole no
+   final do array (lembre da vírgula entre eles) e edite os campos:
+
+   {
+     nome: "Nome do projeto",
+     descricao: "Descrição curta (1–2 frases).",
+     imagem: "img/meu-print.png",    // caminho para um print; deixe "" para usar o placeholder
+     cores: ["#7c5cff", "#22d3ee"],  // gradiente do placeholder (usado quando não há imagem)
+     tags: ["HTML", "CSS", "JS"],    // tecnologias — edite livremente
+     repositorio: "https://github.com/gabrielpires330dev/...",
+     demo: "https://..."             // deixe "" para esconder o botão "Ver demo"
+   },
+
+   Os cartões são gerados automaticamente — não precisa mexer no HTML.
+   ===================================================================== */
+const projetos = [
+  {
+    nome: "Meu Hub",
+    descricao: "Site pessoal com fluxo de caixa, investimentos, hábitos e agenda de séries.",
+    imagem: "",
+    cores: ["#7c5cff", "#22d3ee"],
+    tags: ["HTML", "CSS", "JavaScript"], // TODO: ajuste as tecnologias
+    repositorio: "#", // TODO: link do repositório
+    demo: "#",        // TODO: link da demo
+  },
+  {
+    nome: "Penta Capture",
+    descricao: "Gravador de partidas e highlights de League of Legends.",
+    imagem: "",
+    cores: ["#f43f5e", "#f59e0b"],
+    tags: ["Python", "FFmpeg", "Riot API"], // TODO: ajuste as tecnologias
+    repositorio: "#", // TODO: link do repositório
+    demo: "#",        // TODO: link da demo
+  },
+];
+
+/* ===== Renderização dos cartões ===== */
+function iniciais(nome) {
+  return nome.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+}
+
+function criarCartao(p) {
+  const card = document.createElement("article");
+  card.className = "card reveal";
+
+  const media = p.imagem
+    ? `<img src="${p.imagem}" alt="Print do projeto ${p.nome}" loading="lazy" />`
+    : `<div class="placeholder" style="--c1:${p.cores?.[0] || "#7c5cff"};--c2:${p.cores?.[1] || "#22d3ee"}">${iniciais(p.nome)}</div>`;
+
+  const demoBtn = p.demo
+    ? `<a class="btn btn--primary btn--sm" href="${p.demo}" target="_blank" rel="noopener">Ver demo</a>`
+    : "";
+
+  card.innerHTML = `
+    <div class="card__media">${media}</div>
+    <div class="card__body">
+      <h3 class="card__title">${p.nome}</h3>
+      <p class="card__desc">${p.descricao}</p>
+      <ul class="tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+      <div class="card__actions">
+        <a class="btn btn--ghost btn--sm" href="${p.repositorio}" target="_blank" rel="noopener">Repositório</a>
+        ${demoBtn}
+      </div>
+    </div>`;
+  return card;
+}
+
+const grid = document.getElementById("projects-grid");
+projetos.forEach((p, i) => {
+  const card = criarCartao(p);
+  card.style.transitionDelay = `${i * 0.1}s`;
+  grid.appendChild(card);
+});
+
+/* ===== Animação ao rolar ===== */
+const observer = new IntersectionObserver(
+  (entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
+  }),
+  { threshold: 0.15 }
+);
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+/* ===== Navegação ===== */
+const nav = document.querySelector(".nav");
+const toggle = document.querySelector(".nav__toggle");
+toggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
+});
+document.querySelectorAll(".nav__links a").forEach((a) =>
+  a.addEventListener("click", () => nav.classList.remove("open"))
+);
+window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
+
+document.getElementById("year").textContent = new Date().getFullYear();
