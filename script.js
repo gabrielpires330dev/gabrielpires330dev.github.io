@@ -11,6 +11,7 @@
      cores: ["#7c5cff", "#22d3ee"],  // gradiente do placeholder (usado quando não há imagem)
      tags: ["HTML", "CSS", "JS"],    // tecnologias — edite livremente
      repositorio: "https://github.com/gabrielpires330dev/...",
+     download: "https://...",        // opcional: link de download (ex.: .../releases/latest); omita para não ter o botão
      demo: "https://..."             // "" esconde o botão; "#" mostra o botão desativado
    },
 
@@ -31,9 +32,10 @@ const projetos = [
     descricao: "Gravador de partidas e highlights de League of Legends.",
     imagem: "",
     cores: ["#f43f5e", "#f59e0b"],
-    tags: ["Python", "FFmpeg", "Riot API"], // TODO: ajuste as tecnologias
-    repositorio: "https://github.com/gabrielpires330dev/PentaCapture", // privado por enquanto
-    demo: "#",        // TODO: link da demo
+    tags: ["Rust", "Tauri", "React", "FFmpeg", "Riot API"],
+    repositorio: "https://github.com/gabrielpires330dev/PentaCapture",
+    download: "https://github.com/gabrielpires330dev/PentaCapture/releases/latest",
+    demo: "#",        // TODO: link do vídeo no YouTube
   },
 ];
 
@@ -64,6 +66,7 @@ function criarCartao(p) {
       <ul class="tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
       <div class="card__actions">
         ${botao(p.repositorio, "Repositório", "btn--ghost")}
+        ${p.download ? botao(p.download, "Baixar", "btn--ghost") : ""}
         ${p.demo === "" ? "" : botao(p.demo, "Ver demo", "btn--primary")}
       </div>
     </div>`;
