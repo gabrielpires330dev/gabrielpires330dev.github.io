@@ -32,7 +32,7 @@ const projetos = [
     descricao: "Gravador de partidas e highlights de League of Legends.",
     imagem: "",
     cores: ["#f43f5e", "#f59e0b"],
-    tags: ["Rust", "Tauri", "React", "FFmpeg", "Riot API"],
+    tags: ["Rust", "Tauri", "React", "FFmpeg", "League Client API"],
     repositorio: "https://github.com/gabrielpires330dev/PentaCapture",
     download: "https://github.com/gabrielpires330dev/PentaCapture/releases/latest",
     demo: "#",        // TODO: link do vídeo no YouTube
