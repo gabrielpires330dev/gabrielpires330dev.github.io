@@ -35,7 +35,7 @@ const projetos = [
     tags: ["Rust", "Tauri", "React", "FFmpeg", "League Client API"],
     repositorio: "https://github.com/gabrielpires330dev/PentaCapture",
     download: "https://github.com/gabrielpires330dev/PentaCapture/releases/latest",
-    demo: "#",        // TODO: link do vídeo no YouTube
+    demo: "https://youtu.be/9GGYv5LOYSs",
   },
 ];
 
