@@ -12,7 +12,8 @@
      tags: ["HTML", "CSS", "JS"],    // tecnologias — edite livremente
      repositorio: "https://github.com/gabrielpires330dev/...",
      download: "https://...",        // opcional: link de download (ex.: .../releases/latest); omita para não ter o botão
-     demo: "https://..."             // "" esconde o botão; "#" mostra o botão desativado
+     demo: "https://...",            // "" esconde o botão; "#" mostra o botão desativado
+     video: "ID_DO_YOUTUBE"          // opcional: o trecho depois de youtu.be/ — o vídeo toca no cartão
    },
 
    Os cartões são gerados automaticamente — não precisa mexer no HTML.
@@ -36,6 +37,7 @@ const projetos = [
     repositorio: "https://github.com/gabrielpires330dev/PentaCapture",
     download: "https://github.com/gabrielpires330dev/PentaCapture/releases/latest",
     demo: "https://youtu.be/9GGYv5LOYSs",
+    video: "9GGYv5LOYSs", // ID do YouTube: toca dentro do cartão
   },
 ];
 
@@ -48,7 +50,13 @@ function criarCartao(p) {
   const card = document.createElement("article");
   card.className = "card reveal";
 
-  const media = p.imagem
+  // Vídeo: mostra a capa do YouTube e só carrega o player ao clicar (página mais leve)
+  const media = p.video
+    ? `<button class="video" data-id="${p.video}" aria-label="Assistir à demo de ${p.nome}">
+         <img src="https://i.ytimg.com/vi/${p.video}/hqdefault.jpg" alt="" loading="lazy" />
+         <span class="video__play" aria-hidden="true"></span>
+       </button>`
+    : p.imagem
     ? `<img src="${p.imagem}" alt="Print do projeto ${p.nome}" loading="lazy" />`
     : `<div class="placeholder" style="--c1:${p.cores?.[0] || "#7c5cff"};--c2:${p.cores?.[1] || "#22d3ee"}">${iniciais(p.nome)}</div>`;
 
@@ -78,6 +86,18 @@ projetos.forEach((p, i) => {
   const card = criarCartao(p);
   card.style.transitionDelay = `${i * 0.1}s`;
   grid.appendChild(card);
+});
+
+/* ===== Player de vídeo nos cartões ===== */
+grid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".video");
+  if (!btn) return;
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0`;
+  iframe.title = btn.getAttribute("aria-label");
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  iframe.allowFullscreen = true;
+  btn.replaceWith(iframe);
 });
 
 /* ===== Animação ao rolar ===== */
