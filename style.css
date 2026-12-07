@@ -123,6 +123,7 @@ img { max-width: 100%; display: block; }
     linear-gradient(135deg, var(--c1), var(--c2));
   transition: transform .5s;
 }
+.card__media .placeholder__icon { position: absolute; inset: 0; margin: auto; width: auto; height: 68%; border-radius: 22%; filter: drop-shadow(0 12px 28px rgba(0,0,0,.5)); }
 .card__body { padding: 1.4rem; display: flex; flex-direction: column; gap: .9rem; flex: 1; }
 .card__title { font-family: var(--font-head); font-size: 1.35rem; margin: 0; }
 .card__desc { color: var(--muted); margin: 0; flex: 1; }

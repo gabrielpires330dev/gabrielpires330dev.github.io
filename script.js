@@ -8,6 +8,7 @@
      nome: "Nome do projeto",
      descricao: "Descrição curta (1–2 frases).",
      imagem: "img/meu-print.png",    // caminho para um print; deixe "" para usar o placeholder
+     icone: "img/meu-icone.png",     // opcional: ícone do projeto, aparece no centro do placeholder
      cores: ["#7c5cff", "#22d3ee"],  // gradiente do placeholder (usado quando não há imagem)
      tags: ["HTML", "CSS", "JS"],    // tecnologias — edite livremente
      repositorio: "https://github.com/gabrielpires330dev/...",
@@ -23,10 +24,11 @@ const projetos = [
     nome: "Meu Hub",
     descricao: "Site pessoal com fluxo de caixa, investimentos, hábitos e agenda de séries.",
     imagem: "",
-    cores: ["#7c5cff", "#22d3ee"],
-    tags: ["HTML", "CSS", "JavaScript"], // TODO: ajuste as tecnologias
+    icone: "img/meu-hub.png",
+    cores: ["#1a0730", "#820ad1"],
+    tags: ["HTML", "CSS", "JavaScript", "Supabase"],
     repositorio: "https://github.com/gabrielpires330dev/meu-hub", // privado por enquanto
-    demo: "#",        // TODO: link da demo
+    demo: "https://meuhub360.vercel.app/?demo", // modo demonstração, com dados fictícios
   },
   {
     nome: "Penta Capture",
@@ -58,7 +60,7 @@ function criarCartao(p) {
        </button>`
     : p.imagem
     ? `<img src="${p.imagem}" alt="Print do projeto ${p.nome}" loading="lazy" />`
-    : `<div class="placeholder" style="--c1:${p.cores?.[0] || "#7c5cff"};--c2:${p.cores?.[1] || "#22d3ee"}">${iniciais(p.nome)}</div>`;
+    : `<div class="placeholder" style="--c1:${p.cores?.[0] || "#7c5cff"};--c2:${p.cores?.[1] || "#22d3ee"}">${p.icone ? `<img class="placeholder__icon" src="${p.icone}" alt="Ícone do ${p.nome}" loading="lazy" />` : iniciais(p.nome)}</div>`;
 
   // Links ainda não preenchidos ("#" ou "") viram um botão desativado em vez de voltar ao topo
   const botao = (url, texto, estilo) =>
